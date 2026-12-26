@@ -4,8 +4,7 @@
 Zippto launched night delivery (00:00 to 04:00 IST) on 28 September 2026. This project analyses how it performed, using SQL and Power BI, and answers 12 business questions.
 
 ## Dashboard
-[View the Power BI dashboard](https://app.powerbi.com/groups/me/reports/9829a402-840a-4198-93ca-6e295fad9f41?ctid=56c1d497-700b-49cf-8f8d-3dd6b20d522f&pbi_source=linkShare) (sign-in and access permission required)
-
+[View the live dashboard](https://vivekkumar437.github.io/Zippto-Night-Owl-Analysis/)
 ## Dataset
 About 340,000 raw order rows over 16 weeks (from 3 August 2026), with customers, stores, riders, rider cost by hour, experiment groups and a cost sheet. The data files are not included in this repository.
 
