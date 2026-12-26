@@ -7,7 +7,7 @@ Zippto launched night delivery (00:00 to 04:00 IST) on 28 September 2026. This p
 About 340,000 raw order rows over 16 weeks (from 3 August 2026), with customers, stores, riders, rider cost by hour, experiment groups and a cost sheet. The data files are not included in this repository.
 
 ## Tools
-MySQL 8 (Workbench), DuckDB and Power BI.
+MySQL 8 (Workbench) and Power BI.
 
 ## Data cleaning
 1. Converted UTC timestamps to IST
