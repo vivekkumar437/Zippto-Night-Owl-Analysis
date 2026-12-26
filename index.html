@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zippto Night Owl dashboard</title>
+<style>
+:root{--bg:#f3f4f8;--card:#fff;--ink:#171c38;--mute:#5b617d;--night:#b96e00;--day:#2f6fb5;--line:#dcdfe9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10142b;--card:#1a1f3d;--ink:#eef0fa;--mute:#a7add0;--night:#f0a830;--day:#6aa9ee;--line:#31375c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}
+h1{margin:0;font-size:28px}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}small,.m{color:var(--mute)}
+.f{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}select{font:inherit;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}.w{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}.g section{margin:0}
+.v{font-size:26px;font-weight:700}.r{display:grid;grid-template-columns:110px 1fr 120px;gap:8px;align-items:center;margin:6px 0}.r i{display:block;height:16px;border-radius:3px}.r span:last-child{text-align:right}
+table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+</style></head><body><main>
+<h1>Zippto Night Owl</h1><p class="m">Night delivery (00:00 to 04:00 IST) since launch: 28 September to 22 November 2026</p>
+<div class="f"><label>City <select id="c"><option>All cities</option></select></label><label>Orders <select id="p"><option value="">Night and day</option><option value="night">Night</option><option value="day">Day</option></select></label></div>
+<div class="g" id="k"></div><div class="g w" id="ch"></div>
+<section><h2>Free delivery experiment (all cities)</h2><div id="x"></div><p>Night orders per user rose 14.86%, but night margin per user before store cost fell from ₹40.30 to ₹27.82.</p></section>
+<section><h2>CFO memo: night delivery is losing money</h2>
+<p><b>Recommendation:</b> do not expand night delivery. End free night delivery, and trial fewer night stores in Hyderabad and Gurugram.</p>
+<p><b>Position:</b> night orders lost ₹21.52 each, about ₹6.3 lakh in total, while day orders earned ₹97.17. Hyderabad and Gurugram account for about 84% of the loss.</p>
+<p><b>Why:</b> a night order earns about ₹49 before store cost, so a store needs about 47 orders a night to break even. Stores in the two weak cities get 22 to 24.</p>
+<p><b>Next steps:</b> charge the night delivery fee again, trial fewer stores while tracking lost orders, and review after four weeks.</p>
+<p class="m">Refunds are not deducted from margin. The effect of closing stores is untested.</p></section>
+<section><h2>The 12 business questions (all cities)</h2><table id="q"></table></section>
+<p class="m">Summary totals only. No customer or order rows are included.</p>
+</main><script>
+const D={"rows": [{"city": "Mumbai", "period": "day", "n": "44353", "gmv": "25506509.35", "ref": "466633.90", "on": "29634", "cm": "4308567.2648"}, {"city": "Hyderabad", "period": "day", "n": "25581", "gmv": "14712791.02", "ref": "258966.20", "on": "17091", "cm": "2484849.0072"}, {"city": "Bengaluru", "period": "day", "n": "48679", "gmv": "27962302.45", "ref": "511351.80", "on": "32350", "cm": "4721095.3630"}, {"city": "Gurugram", "period": "day", "n": "25770", "gmv": "14882048.36", "ref": "266830.85", "on": "17061", "cm": "2515802.1242"}, {"city": "Bengaluru", "period": "night", "n": "10070", "gmv": "4806626.25", "ref": "133805.16", "on": "8082", "cm": "497384.2772"}, {"city": "Hyderabad", "period": "night", "n": "5061", "gmv": "2420228.80", "ref": "58201.10", "on": "4053", "cm": "251303.8256"}, {"city": "Gurugram", "period": "night", "n": "5239", "gmv": "2469618.56", "ref": "67463.41", "on": "4187", "cm": "249820.0482"}, {"city": "Mumbai", "period": "night", "n": "8973", "gmv": "4243680.65", "ref": "119528.61", "on": "7244", "cm": "430778.4194"}], "stores": {"Bengaluru": 4, "Mumbai": 4, "Gurugram": 4, "Hyderabad": 4}, "repeat": {"Bengaluru": 85.95, "Hyderabad": 84.68, "Gurugram": 85.85, "Mumbai": 85.96, "All cities": 85.72}},cities=['Bengaluru','Mumbai','Gurugram','Hyderabad'],$=i=>document.getElementById(i);
+const n2=(v,d=2)=>v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}),rs=v=>(v<0?'−':'')+'₹'+n2(Math.abs(v)),pc=v=>n2(v)+'%';
+cities.forEach(c=>$('c').add(new Option(c)));
+function agg(city,per){const a={n:0,gmv:0,ref:0,on:0,cm:0,cost:0};D.rows.filter(r=>(city=='All cities'||r.city==city)&&(!per||r.period==per)).forEach(r=>{for(const k of ['n','gmv','ref','on','cm'])a[k]+=+r[k]});
+ if(per!='day')cities.filter(c=>city=='All cities'||c==city).forEach(c=>a.cost+=D.stores[c]*56*2300);return a}
+const M={aov:a=>a.gmv/a.n,ot:a=>100*a.on/a.n,cm:a=>(a.cm-a.cost)/a.n,rf:a=>100*a.ref/a.gmv,net:a=>a.gmv-a.ref};
+function bars(title,items,fmt){const max=Math.max(...items.map(i=>Math.abs(i[1])))||1;return `<section><h2>${title}</h2>`+items.map(([l,v,col])=>`<div class="r"><span>${l}</span><span><i style="width:${100*Math.abs(v)/max}%;background:var(--${col})"></i></span><span>${fmt(v)}</span></div>`).join('')+'</section>'}
+function draw(){const c=$('c').value,p=$('p').value,a=agg(c,p),all=agg(c,''),night=agg(c,'night'),pers=p?[p]:['night','day'];
+ $('k').innerHTML=[['Orders',n2(a.n,0)],['Net GMV',rs(M.net(a))],['Night share of orders',pc(100*night.n/all.n)],['Night repeat rate',pc(D.repeat[c])]].map(([l,v])=>`<section><div class="m">${l}</div><div class="v">${v}</div></section>`).join('');
+ const by=(t,f,fmt)=>bars(t,pers.map(x=>[x=='night'?'Night':'Day',f(agg(c,x)),x]),fmt);
+ const col=p=='night'?'night':'day';
+ $('ch').innerHTML=bars('Net GMV by city',cities.map(x=>[x,M.net(agg(x,p)),col]).sort((x,y)=>y[1]-x[1]),rs)
+ +bars('Night margin per order by city (negative is a loss)',cities.map(x=>[x,M.cm(agg(x,'night')),'night']).sort((x,y)=>x[1]-y[1]),rs)
+ +by('Average order value',M.aov,rs)+by('Contribution margin per order',M.cm,rs)+by('On-time delivery',M.ot,pc)+by('Refund rate',M.rf,pc);}
+$('c').onchange=$('p').onchange=draw;draw();
+$('x').innerHTML=bars('Night orders per assigned user',[['Free delivery',.7467,'night'],['Control',.6501,'day']],v=>n2(v,4)).replace(/<\/?section>|<h2>.*?<\/h2>/g,'');
+$('q').innerHTML=[['Delivered orders (16 weeks)','316,981'],['Net GMV by city since launch','Bengaluru ₹3,21,23,771.74; Mumbai ₹2,91,64,027.49; Gurugram ₹1,70,17,372.66; Hyderabad ₹1,68,15,852.52'],['Night share of orders','16.89%'],['Average order value, night / day','₹475.08 / ₹575.30'],['On-time, night / day','80.31% / 66.58%'],['Margin per order, night / day','−₹21.52 / ₹97.17'],['Most negative night margin','Hyderabad, −₹52.14'],['Night repeat rate','85.72%'],['Refund rate, night / day','2.72% / 1.81%'],['Duplicate delivered rows removed','3,461'],['Raw rows stamped in UTC','102,224'],['Night orders per user, free delivery / control','0.7467 / 0.6501, lift 14.86%']].map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('');
+</script></body></html>
